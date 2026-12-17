@@ -8,7 +8,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  // Prevent Next.js from appending boilerplate to the team's AGENTS.md
+  outputFileTracingIncludes: {
+    "/api/redesign/image": ["./public/products/**/*", "./public/demo/**/*"],
+    "/api/**": ["./registry/products.json"],
+  },
+  // Prevent Next.js dev server from appending boilerplate to the team's AGENTS.md
   agentRules: false,
   experimental: {
     agentUpgrade: false,

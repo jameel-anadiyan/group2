@@ -15,6 +15,8 @@ import {
 import { getModelName, getOpenAIClient, isDemoMode } from "@/lib/openai";
 import { checkRateLimit, enforcePasscode } from "@/lib/guardrails";
 
+export const maxDuration = 60;
+
 const AI_LABEL = "AI-generated design concept";
 
 const ImageRequestSchema = z
