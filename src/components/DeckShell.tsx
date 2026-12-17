@@ -207,10 +207,10 @@ export function DeckShell({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen w-full bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center p-2 sm:p-4 lg:p-6 xl:p-8"
+      className="min-h-[100dvh] w-full bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center p-1.5 sm:p-3 lg:p-4 xl:p-6"
     >
-      {/* 16:9 Slide Frame */}
-      <div className="relative w-full max-w-[1720px] min-h-[calc(100vh-1rem)] lg:min-h-0 lg:aspect-video lg:max-h-[calc(100vh-3rem)] luxury-panel overflow-hidden flex flex-col justify-between shadow-[0_32px_90px_rgba(0,0,0,0.62)]">
+      {/* Responsive 16:9 / Full-Viewport Slide Frame (zero text clipping on laptops & mobile) */}
+      <div className="relative w-full max-w-[1800px] min-h-[calc(100dvh-0.75rem)] lg:h-[calc(100dvh-2rem)] xl:h-[calc(100dvh-3rem)] xl:max-h-[1040px] luxury-panel overflow-hidden flex flex-col justify-between shadow-[0_32px_90px_rgba(0,0,0,0.62)]">
         {/* Ambient radial highlight */}
         <div
           aria-hidden="true"
@@ -222,7 +222,7 @@ export function DeckShell({
         />
 
         {/* Top Chrome */}
-        <header className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)]/90 px-5 md:px-8 lg:px-12 py-3 backdrop-blur-sm">
+        <header className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)]/90 px-4 md:px-6 lg:px-10 py-2.5 backdrop-blur-sm shrink-0">
           <button
             type="button"
             onClick={() => goToSlide(1)}
@@ -316,8 +316,8 @@ export function DeckShell({
           </div>
         </header>
 
-        {/* Active Slide Viewport */}
-        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden px-5 md:px-8 lg:px-12 py-4 lg:py-5">
+        {/* Active Slide Viewport — scrollable on short viewports so text never clips */}
+        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto px-4 md:px-6 lg:px-10 py-3.5 lg:py-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentSlide}
@@ -346,7 +346,7 @@ export function DeckShell({
         </div>
 
         {/* Bottom Progress & Navigation Bar */}
-        <footer className="relative z-20 border-t border-[var(--border)] bg-[var(--surface)]/95 px-5 md:px-8 lg:px-12 py-2.5">
+        <footer className="relative z-20 border-t border-[var(--border)] bg-[var(--surface)]/95 px-4 md:px-6 lg:px-10 py-2 shrink-0">
           {/* Thin champagne progress bar */}
           <div className="absolute top-0 left-0 h-[2px] w-full bg-[var(--border)]/50">
             <div

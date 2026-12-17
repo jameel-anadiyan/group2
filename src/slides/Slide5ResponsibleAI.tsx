@@ -23,7 +23,7 @@ export function Slide5ResponsibleAI({
   modelDisclosure,
 }: Slide5ResponsibleAIProps) {
   return (
-    <div className="flex h-full flex-col justify-between gap-2.5 min-h-0 overflow-y-auto lg:overflow-hidden">
+    <div className="flex min-h-full flex-col justify-between gap-2.5">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border)] pb-2 shrink-0">
         <div>

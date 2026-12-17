@@ -17,7 +17,7 @@ export function Slide4Results() {
   const [showAssumptions, setShowAssumptions] = useState(false);
 
   return (
-    <div className="flex h-full flex-col justify-between gap-3.5 min-h-0 overflow-y-auto lg:overflow-hidden">
+    <div className="flex min-h-full flex-col justify-between gap-3.5">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-3 shrink-0">
         <div>

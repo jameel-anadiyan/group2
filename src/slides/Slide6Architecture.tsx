@@ -5,7 +5,7 @@ import { SLIDE6_ARCHITECTURE } from "@/content/architecture";
 
 export function Slide6Architecture() {
   return (
-    <div className="flex h-full flex-col justify-between gap-3.5 min-h-0 overflow-y-auto lg:overflow-hidden">
+    <div className="flex min-h-full flex-col justify-between gap-3.5">
       {/* Header */}
       <div className="border-b border-[var(--border)] pb-3 shrink-0">
         <p className="label-kicker">{SLIDE6_ARCHITECTURE.kicker}</p>

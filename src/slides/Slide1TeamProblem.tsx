@@ -5,10 +5,10 @@ import { SLIDE1_CONTENT } from "@/content/slide1";
 
 export function Slide1TeamProblem() {
   return (
-    <div className="flex h-full flex-col justify-between gap-4 lg:gap-5">
+    <div className="flex min-h-full flex-col justify-between gap-3.5 lg:gap-4">
       {/* Header block */}
-      <div className="flex flex-col gap-1.5 border-b border-[var(--border)]/80 pb-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-1 border-b border-[var(--border)]/80 pb-3 shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="label-kicker">{SLIDE1_CONTENT.kicker}</p>
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-[var(--muted)]">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/30 bg-[var(--gold-soft)] px-2.5 py-0.5 text-[var(--gold)]">
@@ -22,35 +22,35 @@ export function Slide1TeamProblem() {
             </span>
           </div>
         </div>
-        <h1 className="font-display text-4xl md:text-5xl lg:text-[3.35rem] leading-[1.03] tracking-tight text-[var(--text)]">
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.35rem] leading-[1.04] tracking-tight text-[var(--text)]">
           {SLIDE1_CONTENT.title}
         </h1>
-        <p className="text-sm md:text-base text-[var(--muted)]">
+        <p className="text-xs sm:text-sm md:text-base text-[var(--muted)]">
           {SLIDE1_CONTENT.subtitle}
         </p>
       </div>
 
-      {/* Main 55% / 45% two-column grid */}
-      <div className="grid flex-1 grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 min-h-0 items-stretch">
+      {/* Main responsive two-column grid */}
+      <div className="grid flex-1 grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
         {/* Left 55% (7 of 12 cols) — Team Grid */}
         <section
           aria-label="Team Members"
-          className="lg:col-span-7 flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--card)]/75 p-4 md:p-5"
+          className="lg:col-span-7 flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--card)]/75 p-3.5 sm:p-4 lg:p-5"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:gap-3">
             {SLIDE1_CONTENT.teamMembers.map((member) => (
               <div
                 key={member.rollNumber}
-                className="group flex items-center gap-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-3 transition-colors hover:border-[var(--gold)]/45"
+                className="group flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 py-2.5 transition-colors hover:border-[var(--gold)]/45"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--gold)]/35 bg-[var(--gold-soft)] font-display text-base text-[var(--gold)] tracking-wide">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--gold)]/35 bg-[var(--gold-soft)] font-display text-sm text-[var(--gold)] tracking-wide">
                   {member.initials}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[var(--text)]">
+                  <p className="truncate text-xs sm:text-sm font-medium text-[var(--text)]">
                     {member.name}
                   </p>
-                  <p className="font-code text-xs text-[var(--muted)] mt-0.5">
+                  <p className="font-code text-[11px] text-[var(--muted)] mt-0.5">
                     {member.rollNumber}
                   </p>
                 </div>
@@ -59,7 +59,7 @@ export function Slide1TeamProblem() {
           </div>
 
           {/* Team footer strip */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)]/80 pt-3 text-xs">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)]/80 pt-2.5 text-xs">
             <span className="text-[var(--muted)]">{SLIDE1_CONTENT.footerLeft}</span>
             <span className="rounded-full border border-[var(--gold)]/30 bg-[var(--gold-soft)] px-3 py-0.5 font-code text-[11px] text-[var(--gold)]">
               {SLIDE1_CONTENT.footerRight}
@@ -72,9 +72,9 @@ export function Slide1TeamProblem() {
           aria-label="Problem Statement"
           className="lg:col-span-5 flex flex-col"
         >
-          <div className="relative flex-1 rounded-[20px] border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--card)] to-[#122226] p-6 md:p-8 flex flex-col justify-center">
-            <p className="label-kicker mb-4">{SLIDE1_CONTENT.problemKicker}</p>
-            <blockquote className="relative border-l-2 border-[var(--gold)] pl-5 font-display text-xl md:text-2xl lg:text-[1.6rem] leading-relaxed text-[var(--text)]">
+          <div className="relative flex-1 rounded-[20px] border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--card)] to-[#122226] p-5 sm:p-6 xl:p-7 flex flex-col justify-center">
+            <p className="label-kicker mb-3">{SLIDE1_CONTENT.problemKicker}</p>
+            <blockquote className="relative border-l-2 border-[var(--gold)] pl-4 font-display text-lg sm:text-xl lg:text-[1.28rem] xl:text-[1.48rem] leading-snug xl:leading-relaxed text-[var(--text)]">
               “{SLIDE1_CONTENT.problemQuote}”
             </blockquote>
           </div>

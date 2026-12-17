@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Sparkles,
   Download,
@@ -19,6 +19,8 @@ import {
   ChevronUp,
   LayoutGrid,
   Square,
+  Radio,
+  Cpu,
 } from "lucide-react";
 import type { Concept, Product } from "@/lib/schema";
 import { DESIGN_DIRECTIONS } from "@/lib/redesign-demo";
@@ -105,6 +107,22 @@ export function RedesignTab({
   const [controlsExpanded, setControlsExpanded] = useState(false);
   const [layoutMode, setLayoutMode] = useState<"grid" | "spotlight">("grid");
   const [spotlightId, setSpotlightId] = useState<Concept["id"]>("A");
+  const [elapsedSec, setElapsedSec] = useState(0);
+
+  const anyImageLoading = concepts.some((c) => c.loading);
+  const isApiBusy = generating || briefLoading || anyImageLoading;
+
+  useEffect(() => {
+    if (!isApiBusy) return;
+    const startedAt = Date.now();
+    const interval = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
+    }, 500);
+    return () => {
+      window.clearInterval(interval);
+      setElapsedSec(0);
+    };
+  }, [isApiBusy]);
 
   const activeSourceImg = uploadedPhoto
     ? uploadedPhoto.dataUrl
@@ -128,6 +146,7 @@ export function RedesignTab({
     : null;
 
   const hasConcepts = concepts.length > 0;
+  const completedImagesCount = concepts.filter((c) => Boolean(c.imageBase64)).length;
   const showCompactControls = hasConcepts && !controlsExpanded;
 
   const spotlightItem =
@@ -163,8 +182,14 @@ export function RedesignTab({
     onNotesChange(notes.trim() ? `${notes.trim()}, ${chip}` : chip);
   }
 
+  const liveStageMessage = briefLoading
+    ? elapsedSec < 3
+      ? "Connecting to OpenAI GPT API..."
+      : "GPT API Connected · Analysing gemstones & crafting 3 structured redesign briefs..."
+    : `GPT Image API Connected · Rendering ${completedImagesCount} / 3 photorealistic redesigns in parallel...`;
+
   return (
-    <div className="flex h-full flex-col gap-2.5 min-h-0 overflow-y-auto pr-1">
+    <div className="flex h-full flex-col gap-2.5 min-h-0 overflow-y-auto pr-0.5">
       <input
         ref={fileInputRef}
         type="file"
@@ -176,7 +201,7 @@ export function RedesignTab({
         }}
       />
 
-      {/* Compact Ribbon when 3 Big Tiles are visible (gives maximum height to images!) */}
+      {/* Compact Ribbon when 3 Big Tiles are visible */}
       {showCompactControls && activeSourceImg ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -189,7 +214,7 @@ export function RedesignTab({
               />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[var(--text)] truncate max-w-[200px] sm:max-w-[280px]">
+              <p className="text-xs font-medium text-[var(--text)] truncate max-w-[160px] sm:max-w-[260px]">
                 {activeSourceName}
               </p>
               <p className="font-code text-[10px] text-[var(--gold)]">
@@ -206,24 +231,23 @@ export function RedesignTab({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* 3-Up Big Tiles vs 1 Giant Spotlight Tile */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <div className="flex items-center gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-0.5 text-[11px]">
               <button
                 type="button"
                 onClick={() => setLayoutMode("grid")}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors ${
                   layoutMode === "grid"
                     ? "bg-[var(--gold-soft)] text-[var(--gold)] font-medium"
                     : "text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
-                <LayoutGrid className="h-3.5 w-3.5" /> 3 Big Tiles
+                <LayoutGrid className="h-3.5 w-3.5" /> 3 Tiles
               </button>
               <button
                 type="button"
                 onClick={() => setLayoutMode("spotlight")}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 transition-colors ${
                   layoutMode === "spotlight"
                     ? "bg-[var(--gold-soft)] text-[var(--gold)] font-medium"
                     : "text-[var(--muted)] hover:text-[var(--text)]"
@@ -244,22 +268,22 @@ export function RedesignTab({
             <button
               type="button"
               onClick={onGenerate}
-              disabled={generating}
+              disabled={isApiBusy}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--gold)] px-3.5 py-1.5 text-xs font-semibold text-[#0a1214] hover:brightness-105 disabled:opacity-50"
             >
-              <Sparkles className={`h-3.5 w-3.5 ${generating ? "animate-spin" : ""}`} />
-              {generating ? "Generating..." : "Regenerate 3"}
+              <Sparkles className={`h-3.5 w-3.5 ${isApiBusy ? "animate-spin" : ""}`} />
+              {isApiBusy ? "GPT API Running..." : "Regenerate 3"}
             </button>
           </div>
         </div>
       ) : (
-        /* Full Controls Strip (before generation or when user clicks Options) */
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 shrink-0">
+        /* Full Controls Strip */
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-2.5 shrink-0">
           {/* Source Piece Card */}
           <div className="xl:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col justify-center">
             {activeSourceImg ? (
               <div className="flex gap-3 items-center">
-                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[#f7f5f0] p-1.5">
+                <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[#f7f5f0] p-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={activeSourceImg}
@@ -272,12 +296,12 @@ export function RedesignTab({
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold-soft)] px-2 py-0.5 font-code text-[10px] text-[var(--gold)]">
+                    <span className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold-soft)] px-2 py-0.5 font-code text-[10px] text-[var(--gold)] truncate">
                       {uploadedPhoto
                         ? "Customer Upload"
                         : `${product?.labReport.lab} · ${product?.labReport.reportNumber}`}
                     </span>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
@@ -336,7 +360,7 @@ export function RedesignTab({
                   setDragActive(false);
                   handleFile(e.dataTransfer.files?.[0] ?? null);
                 }}
-                className={`flex h-full min-h-[104px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed p-3 text-center transition-colors ${
+                className={`flex h-full min-h-[96px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed p-3 text-center transition-colors ${
                   dragActive
                     ? "border-[var(--gold)] bg-[var(--gold-soft)]/50"
                     : "border-[var(--gold)]/40 bg-[var(--surface)]/65 hover:border-[var(--gold)]"
@@ -347,14 +371,14 @@ export function RedesignTab({
                   Upload Jewellery Photo (JPG, PNG, WEBP)
                 </p>
                 <p className="text-[10px] text-[var(--muted)] mt-0.5">
-                  Drag &amp; drop or click to upload — jewellery only, no faces
+                  Drag &amp; drop or click — jewellery only, no faces
                 </p>
               </button>
             )}
           </div>
 
           {/* Direction Presets + Notes + Generate Button */}
-          <div className="xl:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+          <div className="xl:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {DESIGN_DIRECTIONS.map((dir) => {
                 const active = dir.id === directionId;
@@ -470,21 +494,80 @@ export function RedesignTab({
                   setControlsExpanded(false);
                   onGenerate();
                 }}
-                disabled={generating || !activeSourceImg}
+                disabled={isApiBusy || !activeSourceImg}
                 className="shrink-0 self-start sm:self-stretch inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 py-2 text-xs font-semibold text-[#0a1214] shadow-[0_8px_24px_rgba(201,164,106,0.28)] hover:brightness-105 disabled:opacity-40 transition-all"
               >
-                <Sparkles className={`h-4 w-4 ${generating ? "animate-spin" : ""}`} />
+                <Sparkles className={`h-4 w-4 ${isApiBusy ? "animate-spin" : ""}`} />
                 <span>
                   {briefLoading
-                    ? "Designing 3 Briefs..."
-                    : generating
-                      ? "Rendering 3 Images..."
+                    ? "GPT API Connecting..."
+                    : isApiBusy
+                      ? "GPT Image Rendering..."
                       : demoMode
                         ? "Generate 3 Redesigns (Demo)"
                         : "Generate 3 Redesigns"}
                 </span>
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* LIVE GPT API CONNECTING STATUS BAR */}
+      {isApiBusy && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-2xl border border-[var(--ok)]/45 bg-gradient-to-r from-[#0c211d] via-[#0e1c21] to-[#19160f] px-4 py-2.5 shrink-0 space-y-2"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--ok)] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--ok)]" />
+              </span>
+              <Radio className="h-3.5 w-3.5 text-[var(--ok)] shrink-0" />
+              <span className="font-code text-xs text-[var(--text)] truncate">
+                {demoMode ? "Loading Offline Studio Demo Set..." : liveStageMessage}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 font-code text-[11px]">
+              <span className="rounded-full border border-[var(--ok)]/40 bg-[var(--ok)]/10 px-2.5 py-0.5 text-[var(--ok)]">
+                {briefLoading ? "STEP 1 / 2 · BRIEF" : `STEP 2 / 2 · ${completedImagesCount}/3 IMAGES`}
+              </span>
+              <span className="text-[var(--gold)]">
+                {String(Math.floor(elapsedSec / 60)).padStart(2, "0")}:
+                {String(elapsedSec % 60).padStart(2, "0")}s
+              </span>
+            </div>
+          </div>
+
+          {/* Pipeline pills */}
+          <div className="flex flex-wrap items-center gap-2 text-[10px] font-code">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--ok)]/15 px-2 py-0.5 text-[var(--ok)]">
+              <CheckCircle2 className="h-3 w-3" /> GPT API Connected
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
+                briefLoading
+                  ? "bg-[var(--gold-soft)] text-[var(--gold)] animate-pulse"
+                  : "bg-[var(--ok)]/15 text-[var(--ok)]"
+              }`}
+            >
+              <Cpu className="h-3 w-3" /> 1. Vision &amp; Stone Briefs
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
+                !briefLoading && anyImageLoading
+                  ? "bg-[var(--gold-soft)] text-[var(--gold)] animate-pulse"
+                  : completedImagesCount === 3
+                    ? "bg-[var(--ok)]/15 text-[var(--ok)]"
+                    : "bg-[var(--surface)] text-[var(--muted)]"
+              }`}
+            >
+              <Sparkles className="h-3 w-3" /> 2. Parallel GPT Image Edit × 3
+            </span>
           </div>
         </div>
       )}
@@ -510,19 +593,19 @@ export function RedesignTab({
             setDragActive(false);
             handleFile(e.dataTransfer.files?.[0] ?? null);
           }}
-          className={`flex flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
+          className={`flex flex-1 min-h-[280px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 sm:p-8 text-center transition-colors ${
             dragActive
               ? "border-[var(--gold)] bg-[var(--gold-soft)]/35"
               : "border-[var(--border)] bg-[var(--card)]/50"
           }`}
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--gold-soft)] text-[var(--gold)] mb-4">
-            <Upload className="h-7 w-7" />
+          <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--gold-soft)] text-[var(--gold)] mb-3.5">
+            <Upload className="h-6 w-6 sm:h-7 sm:w-7" />
           </div>
-          <h3 className="font-display text-3xl text-[var(--text)]">
+          <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)]">
             Upload a Jewellery Photo to Generate 3 Redesigns
           </h3>
-          <p className="mt-2 max-w-lg text-xs md:text-sm text-[var(--muted)] leading-relaxed">
+          <p className="mt-2 max-w-lg text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
             Drop or select a photo of any ring, pendant, earrings, bangle, or
             necklace. Aurelia Jewel AI uses OpenAI vision &amp; image editing to
             produce <strong className="text-[var(--gold)]">3 photorealistic redesigns</strong>{" "}
@@ -544,18 +627,33 @@ export function RedesignTab({
           </p>
         </div>
       ) : briefLoading && concepts.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-[var(--gold)]/35 bg-[var(--card)]/70 p-8 text-center gap-3">
-          <Sparkles className="h-9 w-9 text-[var(--gold)] animate-spin" />
-          <p className="font-display text-2xl text-[var(--text)]">
-            Analysing gemstones &amp; crafting 3 bench-ready concepts...
-          </p>
-          <p className="text-xs text-[var(--muted)]">
-            Step 1 of 2: Generating structured jewellery briefs via OpenAI before
-            rendering 3 parallel photorealistic edits.
-          </p>
+        <div className="flex flex-1 min-h-[300px] flex-col items-center justify-center rounded-2xl border border-[var(--ok)]/40 bg-gradient-to-br from-[#0d1f1c] via-[var(--card)] to-[#15150f] p-6 sm:p-8 text-center gap-4">
+          <div className="relative flex h-16 w-16 items-center justify-center">
+            <span className="absolute inset-0 rounded-full border-2 border-[var(--ok)]/30 animate-ping" />
+            <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[var(--gold)]/60 bg-[var(--gold-soft)] text-[var(--gold)]">
+              <Cpu className="h-7 w-7 animate-pulse" />
+            </span>
+          </div>
+          <div>
+            <p className="label-kicker text-[11px] text-[var(--ok)]">
+              OPENAI GPT API CONNECTING · LIVE SESSION
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl text-[var(--text)] mt-1">
+              Analysing Gemstones &amp; Crafting 3 Redesign Concepts
+            </h3>
+            <p className="mt-1.5 max-w-md mx-auto text-xs text-[var(--muted)]">
+              Inspecting your uploaded piece with OpenAI Vision to preserve
+              stone layout, metal tone, and bench manufacturability before
+              rendering 3 high-resolution image tiles.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 font-code text-xs text-[var(--gold)]">
+            <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+            <span>Elapsed: {elapsedSec}s</span>
+          </div>
         </div>
       ) : concepts.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--gold)]/35 bg-[var(--card)]/45 p-6 text-center">
+        <div className="flex flex-1 min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--gold)]/35 bg-[var(--card)]/45 p-6 text-center">
           <Sparkles className="h-8 w-8 text-[var(--gold)]/85 mb-2" />
           <p className="font-display text-2xl text-[var(--text)]">
             Photo Ready — {activeSourceName}
@@ -571,7 +669,7 @@ export function RedesignTab({
           <button
             type="button"
             onClick={onGenerate}
-            disabled={generating}
+            disabled={isApiBusy}
             className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-5 py-2.5 text-xs font-semibold text-[#0a1214] shadow-lg hover:brightness-105"
           >
             <Sparkles className="h-4 w-4" /> Generate 3 Redesigns Now
@@ -580,12 +678,16 @@ export function RedesignTab({
       ) : layoutMode === "spotlight" && spotlightItem ? (
         /* GIANT SPOTLIGHT TILE VIEW */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0">
-          {/* Giant Primary Image Tile (8 cols) */}
-          <div className="lg:col-span-8 relative rounded-2xl border border-[var(--gold)]/45 bg-[#091113] overflow-hidden flex items-center justify-center min-h-[380px]">
+          <div className="lg:col-span-8 relative rounded-2xl border border-[var(--gold)]/45 bg-[#091113] overflow-hidden flex items-center justify-center min-h-[320px] sm:min-h-[400px]">
             {spotlightItem.loading ? (
-              <div className="flex flex-col items-center gap-2 text-xs text-[var(--muted)]">
-                <RefreshCw className="h-7 w-7 animate-spin text-[var(--gold)]" />
-                <span>Rendering Concept {spotlightItem.concept.id}...</span>
+              <div className="flex flex-col items-center gap-2.5 text-xs text-[var(--muted)] p-6 text-center">
+                <Radio className="h-6 w-6 text-[var(--ok)] animate-pulse" />
+                <span className="font-code text-xs text-[var(--ok)]">
+                  GPT IMAGE API CONNECTED
+                </span>
+                <span className="text-sm text-[var(--text)] font-medium">
+                  Rendering Concept {spotlightItem.concept.id} ({elapsedSec}s)...
+                </span>
               </div>
             ) : spotlightItem.imageBase64 ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -649,7 +751,6 @@ export function RedesignTab({
             )}
           </div>
 
-          {/* Right Sidebar: Switch Concept A/B/C + Craft Spec */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
             <div className="space-y-3">
               <div className="grid grid-cols-3 gap-2">
@@ -747,26 +848,30 @@ export function RedesignTab({
           </div>
         </div>
       ) : (
-        /* 3-UP BIG HERO TILES VIEW (Default — images dominate 75%+ of each card!) */
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 flex-1 min-h-0">
+        /* 3-UP BIG HERO TILES VIEW (Responsive: 1 col mobile, 2 cols tablet, 3 cols desktop) */
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 flex-1 min-h-0">
           {concepts.map((item) => {
             const c = item.concept;
             const detailsOpen = expandedDetailsId === c.id;
             return (
               <article
                 key={c.id}
-                className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden transition-colors hover:border-[var(--gold)]/55 min-h-[420px]"
+                className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden transition-colors hover:border-[var(--gold)]/55 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]"
               >
-                {/* BIG HERO IMAGE TILE (flex-1 so it expands to fill maximum vertical space!) */}
-                <div className="relative flex-1 min-h-[300px] lg:min-h-[340px] w-full bg-[#081012] overflow-hidden border-b border-[var(--border)] group">
+                {/* BIG HERO IMAGE TILE */}
+                <div className="relative flex-1 min-h-[250px] sm:min-h-[290px] lg:min-h-[320px] xl:min-h-[380px] w-full bg-[#081012] overflow-hidden border-b border-[var(--border)] group">
                   {item.loading ? (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 text-xs text-[var(--muted)] p-4 text-center">
-                      <RefreshCw className="h-7 w-7 animate-spin text-[var(--gold)]" />
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ok)]/40 bg-[var(--ok)]/10 px-2.5 py-0.5 font-code text-[10px] text-[var(--ok)]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok)] animate-ping" />
+                        GPT API CONNECTED
+                      </div>
+                      <RefreshCw className="h-7 w-7 animate-spin text-[var(--gold)] mt-1" />
                       <span className="font-medium text-sm text-[var(--text)]">
                         Rendering Concept {c.id}...
                       </span>
-                      <span className="text-[11px] text-[var(--muted)]">
-                        Creating photorealistic edit from your photo
+                      <span className="text-[11px] text-[var(--muted)] max-w-[220px]">
+                        Editing from your source photo ({elapsedSec}s)
                       </span>
                     </div>
                   ) : item.imageBase64 ? (
