@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Sparkles,
   ShieldCheck,
   Scale,
-  Bot,
-  StickyNote,
   Search,
   X,
 } from "lucide-react";
@@ -19,14 +17,8 @@ import {
 } from "@/components/prototype/RedesignTab";
 import { VerifyTab } from "@/components/prototype/VerifyTab";
 import { ValueTab } from "@/components/prototype/ValueTab";
-import { AskAiTab } from "@/components/prototype/AskAiTab";
-import {
-  NotesTab,
-  type ConsultationNote,
-  type NoteCategory,
-} from "@/components/prototype/NotesTab";
 
-type PrototypeTab = "redesign" | "verify" | "value" | "ask" | "notes";
+type PrototypeTab = "redesign" | "verify" | "value";
 
 const TAB_ITEMS: Array<{
   id: PrototypeTab;
@@ -36,11 +28,7 @@ const TAB_ITEMS: Array<{
   { id: "redesign", label: "Redesign", icon: Sparkles },
   { id: "verify", label: "Verify", icon: ShieldCheck },
   { id: "value", label: "Value", icon: Scale },
-  { id: "ask", label: "Ask AI", icon: Bot },
-  { id: "notes", label: "Notes", icon: StickyNote },
 ];
-
-const NOTES_STORAGE_KEY = "aurelia_verify_consultation_notes_v1";
 
 interface Slide2PrototypeProps {
   demoMode: boolean;
@@ -89,30 +77,6 @@ export function Slide2Prototype({
   const [selectedConceptId, setSelectedConceptId] = useState<
     Concept["id"] | null
   >("B");
-
-  // Notes (localStorage only — zero server PII)
-  const [notes, setNotes] = useState<ConsultationNote[]>([]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(NOTES_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setNotes(parsed);
-      }
-    } catch {
-      // Ignore storage read errors
-    }
-  }, []);
-
-  const persistNotes = useCallback((next: ConsultationNote[]) => {
-    setNotes(next);
-    try {
-      window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore quota errors
-    }
-  }, []);
 
   async function handleCodeLookup(e: React.FormEvent) {
     e.preventDefault();
@@ -323,31 +287,10 @@ export function Slide2Prototype({
     fetchOneConceptImage,
   ]);
 
-  function addNote(productId: string, category: NoteCategory, text: string) {
-    const entry: ConsultationNote = {
-      id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      productId,
-      category,
-      text,
-      createdAt: new Date().toISOString(),
-    };
-    persistNotes([entry, ...notes]);
-  }
-
-  function deleteNote(id: string) {
-    persistNotes(notes.filter((n) => n.id !== id));
-  }
-
-  const activeNoteTargetId = loadedProduct?.id ?? "UPLOADED";
-  const productNoteCount = notes.filter(
-    (n) => n.productId === activeNoteTargetId
-  ).length;
-
   return (
     <div className="flex h-full flex-col min-h-0 gap-3">
-      {/* Top Bar: Priority Tabs + Optional Code Lookup Bar (NO preloaded demo data) */}
+      {/* Top Bar: Core Tabs (Redesign · Verify · Value) + Code Lookup */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shrink-0">
-        {/* Tabs in exact priority order: Redesign · Verify · Value · Ask AI · Notes */}
         <div
           role="tablist"
           aria-label="Prototype features"
@@ -371,17 +314,6 @@ export function Slide2Prototype({
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span>{tab.label}</span>
-                {tab.id === "notes" && productNoteCount > 0 && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 font-code text-[10px] ${
-                      active
-                        ? "bg-[#0a1214]/20 text-[#0a1214]"
-                        : "bg-[var(--gold-soft)] text-[var(--gold)]"
-                    }`}
-                  >
-                    {productNoteCount}
-                  </span>
-                )}
               </button>
             );
           })}
@@ -516,52 +448,6 @@ export function Slide2Prototype({
                 registry. Type a code in the top-right box and click{" "}
                 <strong className="text-[var(--gold)]">Load Code</strong> to
                 calculate deterministic cash buyback and exchange credit.
-              </p>
-            </div>
-          ))}
-
-        {activeTab === "ask" &&
-          (loadedProduct ? (
-            <AskAiTab
-              product={loadedProduct}
-              demoMode={demoMode}
-              rate24kInr={rate24kInr}
-              currency={currency}
-              recentNotes={notes.filter((n) => n.productId === loadedProduct.id)}
-              onNoteAddedByAi={(n) => addNote(n.productId, n.category, n.text)}
-            />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/45 p-8 text-center">
-              <Bot className="h-8 w-8 text-[var(--gold)]/80 mb-2" />
-              <h3 className="font-display text-2xl text-[var(--text)]">
-                Load a Code First to Ask the Registry Assistant
-              </h3>
-              <p className="mt-1 max-w-md text-xs text-[var(--muted)]">
-                Type a product or lab report code in the bar above so the AI
-                assistant can answer strictly from that verified record’s data
-                and valuation tools.
-              </p>
-            </div>
-          ))}
-
-        {activeTab === "notes" &&
-          (loadedProduct ? (
-            <NotesTab
-              product={loadedProduct}
-              notes={notes}
-              onAddNote={(cat, txt) => addNote(loadedProduct.id, cat, txt)}
-              onDeleteNote={deleteNote}
-            />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/45 p-8 text-center">
-              <StickyNote className="h-8 w-8 text-[var(--gold)]/80 mb-2" />
-              <h3 className="font-display text-2xl text-[var(--text)]">
-                Load a Code to Attach Consultation Notes
-              </h3>
-              <p className="mt-1 max-w-md text-xs text-[var(--muted)]">
-                Enter a product or lab report code in the bar above to record
-                and export a consultation dossier (stored locally in
-                localStorage).
               </p>
             </div>
           ))}

@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { ExternalLink, Sparkles, ShieldCheck, Scale } from "lucide-react";
+import { Sparkles, ShieldCheck, Scale } from "lucide-react";
 import { SLIDE1_CONTENT } from "@/content/slide1";
 
 export function Slide1TeamProblem() {
-  const [hoveredChip, setHoveredChip] = useState<string | null>(null);
-
   return (
     <div className="flex h-full flex-col justify-between gap-4 lg:gap-5">
       {/* Header block */}
@@ -21,7 +18,7 @@ export function Slide1TeamProblem() {
               <ShieldCheck className="h-3 w-3 text-[var(--ok)]" /> 2. Lab Verify
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 py-0.5">
-              <Scale className="h-3 w-3 text-[var(--gold)]" /> 3. Valuation &amp; AI
+              <Scale className="h-3 w-3 text-[var(--gold)]" /> 3. Valuation
             </span>
           </div>
         </div>
@@ -70,60 +67,16 @@ export function Slide1TeamProblem() {
           </div>
         </section>
 
-        {/* Right 45% (5 of 12 cols) — Problem Statement & Proof Chips */}
+        {/* Right 45% (5 of 12 cols) — Problem Statement */}
         <section
           aria-label="Problem Statement"
-          className="lg:col-span-5 flex flex-col justify-between gap-4"
+          className="lg:col-span-5 flex flex-col"
         >
-          <div className="relative flex-1 rounded-[20px] border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--card)] to-[#122226] p-5 md:p-6 flex flex-col justify-center">
-            <p className="label-kicker mb-3">{SLIDE1_CONTENT.problemKicker}</p>
-            <blockquote className="relative border-l-2 border-[var(--gold)] pl-4 font-display text-lg md:text-xl lg:text-[1.32rem] leading-snug text-[var(--text)]">
+          <div className="relative flex-1 rounded-[20px] border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--card)] to-[#122226] p-6 md:p-8 flex flex-col justify-center">
+            <p className="label-kicker mb-4">{SLIDE1_CONTENT.problemKicker}</p>
+            <blockquote className="relative border-l-2 border-[var(--gold)] pl-5 font-display text-xl md:text-2xl lg:text-[1.6rem] leading-relaxed text-[var(--text)]">
               “{SLIDE1_CONTENT.problemQuote}”
             </blockquote>
-          </div>
-
-          {/* Three proof chips with source tooltips */}
-          <div className="grid grid-cols-1 gap-2.5">
-            {SLIDE1_CONTENT.proofChips.map((chip) => {
-              const isHovered = hoveredChip === chip.id;
-              return (
-                <div
-                  key={chip.id}
-                  className="relative rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 transition-colors hover:border-[var(--gold)]/45"
-                  onMouseEnter={() => setHoveredChip(chip.id)}
-                  onMouseLeave={() => setHoveredChip(null)}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <span className="font-code text-xs font-semibold text-[var(--gold)]">
-                        {chip.stat}
-                      </span>
-                      <p className="text-xs text-[var(--text)]/90 leading-snug mt-0.5">
-                        {chip.detail}
-                      </p>
-                    </div>
-                    <a
-                      href={chip.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Open source: ${chip.sourceLabel}`}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--muted)] hover:border-[var(--gold)]/50 hover:text-[var(--gold)] transition-colors"
-                    >
-                      {chip.sourceLabel}
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                  {isHovered && (
-                    <div
-                      role="tooltip"
-                      className="pointer-events-none absolute -top-8 right-3 z-20 rounded-lg border border-[var(--gold)]/40 bg-[#071012] px-2.5 py-1 text-[11px] text-[var(--text)] shadow-xl"
-                    >
-                      Source: {chip.sourceLabel} (verified market evidence)
-                    </div>
-                  )}
-                </div>
-              );
-            })}
           </div>
         </section>
       </div>
