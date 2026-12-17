@@ -1,0 +1,37 @@
+[
+  {
+    "id": "modern-minimalist",
+    "label": "Modern Minimalist Daily Wear",
+    "shortLabel": "Modern Minimalist",
+    "description": "Clean architectural lines, low-profile settings, lighter everyday wearability while preserving every original stone.",
+    "makingChargePct": 12
+  },
+  {
+    "id": "royal-heritage",
+    "label": "Royal Heritage & Temple Fusion",
+    "shortLabel": "Royal Heritage",
+    "description": "Heirloom silhouettes with subtle filigree, scalloped galleries, and Indian festive warmth around the existing gemstones.",
+    "makingChargePct": 16
+  },
+  {
+    "id": "contemporary-bridal",
+    "label": "Contemporary Bridal Couture",
+    "shortLabel": "Bridal Couture",
+    "description": "Statement framing, sculpted prongs, and elevated brilliance designed for celebratory occasions without adding unlisted stones.",
+    "makingChargePct": 18
+  },
+  {
+    "id": "lighter-modular",
+    "label": "Convert to Lighter Modular Set",
+    "shortLabel": "Lighter Modular",
+    "description": "Airy, adaptable proportions and detachable or streamlined forms that reduce gold weight for effortless versatility.",
+    "makingChargePct": 14
+  },
+  {
+    "id": "balanced-luxury",
+    "label": "Balanced Luxury Collection",
+    "shortLabel": "Balanced Luxury",
+    "description": "Timeless fine-jewellery balance combining refined comfort, crisp craftsmanship, and enduring resale appeal.",
+    "makingChargePct": 13
+  }
+]

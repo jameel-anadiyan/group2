@@ -1,0 +1,720 @@
+{
+  "dataset": "Aurelia Verify - 10 studied diamond-studded products",
+  "generatedAt": "2026-12-16T13:58:13.156Z",
+  "sourceBrand": "SWA Diamonds (swadiamonds.com)",
+  "photoCredit": "Product photography © SWA Diamonds, used with permission",
+  "products": [
+    {
+      "id": "P01",
+      "name": "Halo Frame Diamond Ring",
+      "category": "ring",
+      "images": {
+        "original": "/products/P01/original.webp",
+        "extra": [
+          "/products/P01/extra-1.webp",
+          "/products/P01/extra-2.webp"
+        ],
+        "originalChecksumSha256": "3a9677ea8cbc2f3abd65704876c3cc0e65a7fe62dcd7dbac7adf0ec5275b33e4"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 0.44,
+        "netMetalG": 0.436,
+        "totalStoneCt": 0.02
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 10,
+          "caratTotal": 0.02,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": "halo"
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0001",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P01.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 11600,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold ring with a halo setting of 10 VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW25019",
+        "productUrl": "https://swadiamonds.com/products/halo-frame-diamond-ring",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Lumiere Solitaire Diamond Ring",
+      "category": "ring",
+      "images": {
+        "original": "/products/P02/original.webp",
+        "extra": [
+          "/products/P02/extra-1.webp",
+          "/products/P02/extra-2.webp"
+        ],
+        "originalChecksumSha256": "9eac420fcea422814e49fedf646cf003ab49acb30444b331d115ff0714074906"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 0.5,
+        "netMetalG": 0.498,
+        "totalStoneCt": 0.01
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 4,
+          "caratTotal": 0.01,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0002",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P02.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 13900,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold band with a single round diamond in a circular setting (page lists 4 diamonds, 0.01 ct total).",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "28759",
+        "productUrl": "https://swadiamonds.com/products/lumiere-solitaire-diamond-ring",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Crimson Halo Diamond Earrings",
+      "category": "earrings",
+      "images": {
+        "original": "/products/P03/original.webp",
+        "extra": [
+          "/products/P03/extra-1.webp",
+          "/products/P03/extra-2.webp"
+        ],
+        "originalChecksumSha256": "9858f34a37db5471219c6c8fe1c82be9614a7f97c42640181dc36bec80361ce0"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 1.69,
+        "netMetalG": 1.61,
+        "totalStoneCt": 0.4
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 20,
+          "caratTotal": 0.09,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": "halo (per title and description)"
+        },
+        {
+          "type": "red gemstone (name not stated on page)",
+          "natural": null,
+          "shape": "pear",
+          "count": 2,
+          "caratTotal": 0.31,
+          "colour": "red",
+          "clarity": null,
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0003",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P03.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 44200,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold earrings with a pear-shaped red centrepiece surrounded by VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "28556ER",
+        "productUrl": "https://swadiamonds.com/products/crimson-halo-diamond-earrings",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Florelle Bloom Diamond Earrings",
+      "category": "earrings",
+      "images": {
+        "original": "/products/P04/original.webp",
+        "extra": [
+          "/products/P04/extra-1.webp",
+          "/products/P04/extra-2.webp"
+        ],
+        "originalChecksumSha256": "43d58df5530dcf6d89b28634103bab4ee29e1e6566d2b4b91387c2051f5f1490"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 1.4,
+        "netMetalG": 1.368,
+        "totalStoneCt": 0.16
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 42,
+          "caratTotal": 0.16,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0004",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P04.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 43600,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold floral earrings set with 42 small VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW29437",
+        "productUrl": "https://swadiamonds.com/products/florelle-bloom-diamond-earrings",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Celestial Lotus Diamond Pendant",
+      "category": "pendant",
+      "images": {
+        "original": "/products/P05/original.webp",
+        "extra": [
+          "/products/P05/extra-1.webp",
+          "/products/P05/extra-2.webp"
+        ],
+        "originalChecksumSha256": "379cae1ffed4f7376d5706f6b95ba38731d56ee25c9e8a6e527ba0bcc55f51c6"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 0.97,
+        "netMetalG": 0.948,
+        "totalStoneCt": 0.11
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 22,
+          "caratTotal": 0.11,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0005",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P05.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 33700,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold lotus-themed pendant with 22 natural diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "27505",
+        "productUrl": "https://swadiamonds.com/products/celestial-lotus-diamond-pendant",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Nested Hexagon Two-Tone Diamond Pendant",
+      "category": "pendant",
+      "images": {
+        "original": "/products/P06/original.webp",
+        "extra": [
+          "/products/P06/extra-1.webp",
+          "/products/P06/extra-2.webp"
+        ],
+        "originalChecksumSha256": "00237d8573cb416bccb30d78d918502d147d9cc7281ce55a35d19c527716ce5c"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "two-tone"
+      },
+      "weights": {
+        "grossG": 0.67,
+        "netMetalG": 0.65,
+        "totalStoneCt": 0.1
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 26,
+          "caratTotal": 0.1,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0006",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P06.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 24700,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K two-tone gold pendant with a nested hexagon design and 26 natural diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "27696",
+        "productUrl": "https://swadiamonds.com/products/nested-hexagon-two-tone-diamond-pendant",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Zyra Ruby Accent Diamond Bangle",
+      "category": "bangle",
+      "images": {
+        "original": "/products/P07/original.webp",
+        "extra": [
+          "/products/P07/extra-1.webp",
+          "/products/P07/extra-2.webp"
+        ],
+        "originalChecksumSha256": "7afaa12b0070f534b49ce4fdf5f6172fb0caca49dcd91b7fabce01a495d61069"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 2.55,
+        "netMetalG": 2.488,
+        "totalStoneCt": 0.31
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 40,
+          "caratTotal": 0.15,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        },
+        {
+          "type": "ruby (per product title; name not stated in spec list)",
+          "natural": null,
+          "shape": null,
+          "count": 1,
+          "caratTotal": 0.16,
+          "colour": null,
+          "clarity": null,
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0007",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P07.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 67500,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold bangle with a coloured gemstone accent and 40 small diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW25245",
+        "productUrl": "https://swadiamonds.com/products/zyra-ruby-accent-diamond-bangle",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P08",
+      "name": "Orlina Halo Diamond Bangle",
+      "category": "bangle",
+      "images": {
+        "original": "/products/P08/original.webp",
+        "extra": [
+          "/products/P08/extra-1.webp",
+          "/products/P08/extra-2.webp"
+        ],
+        "originalChecksumSha256": "1f52c68349c9ec60b9d6ed6d3a498dc1069967057232c56d0cf18711ac7c155f"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 2.39,
+        "netMetalG": 2.374,
+        "totalStoneCt": 0.08
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 21,
+          "caratTotal": 0.08,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": "halo"
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0008",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P08.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 54000,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold bangle with a halo setting holding 21 VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW25240",
+        "productUrl": "https://swadiamonds.com/products/orlina-halo-diamond-bangle",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P09",
+      "name": "Mirelle Halo Diamond Bracelet",
+      "category": "bracelet",
+      "images": {
+        "original": "/products/P09/original.webp",
+        "extra": [
+          "/products/P09/extra-1.webp",
+          "/products/P09/extra-2.webp"
+        ],
+        "originalChecksumSha256": "5056543a6a2f63fe49dd44c4bbc354d5525c48dbc897d8d217167be6e3880ee3"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 2.34,
+        "netMetalG": 2.32,
+        "totalStoneCt": 0.1
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 24,
+          "caratTotal": 0.1,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": "halo"
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0009",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P09.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 58200,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold bracelet with a halo setting holding 24 VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW25413",
+        "productUrl": "https://swadiamonds.com/products/mirelle-halo-diamond-bracelet",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    },
+    {
+      "id": "P10",
+      "name": "Seraphine Petal Diamond Necklace",
+      "category": "necklace",
+      "images": {
+        "original": "/products/P10/original.webp",
+        "extra": [
+          "/products/P10/extra-1.webp",
+          "/products/P10/extra-2.webp"
+        ],
+        "originalChecksumSha256": "94e9ab4d6f3af0248829ba6dfccf4c974cad7150e1e7f5d64d75352f9cc12c3e"
+      },
+      "metal": {
+        "type": "gold",
+        "karat": "18K",
+        "purityPct": 75,
+        "colour": "yellow"
+      },
+      "weights": {
+        "grossG": 3.75,
+        "netMetalG": 3.722,
+        "totalStoneCt": 0.14
+      },
+      "stones": [
+        {
+          "type": "diamond",
+          "natural": true,
+          "shape": null,
+          "count": 28,
+          "caratTotal": 0.14,
+          "colour": "E-F",
+          "clarity": "VVS",
+          "cut": null,
+          "setting": null
+        }
+      ],
+      "labReport": {
+        "lab": "IGI",
+        "reportNumber": "DEMO-IGI-0010",
+        "isDemoNumber": true,
+        "issueDate": null,
+        "file": "data/lab-reports/P10.pdf",
+        "fileExists": false,
+        "fileChecksumSha256": null,
+        "publicCheckUrl": null,
+        "certificationAsListed": "BIS Hallmark (gold); IGI Certification (diamonds); GIA Certification (solitaire) - as listed on the product page"
+      },
+      "association": {
+        "name": null,
+        "memberOrRefId": null,
+        "note": "To be filled by the team (BUILD_PLAN open question Q1)"
+      },
+      "pricing": {
+        "retailInr": 90700,
+        "makingChargePct": null,
+        "stoneValueInr": null,
+        "priceAsOf": "2026-12-16"
+      },
+      "notes": "18K gold necklace with a floral petal motif set with 28 VVS-EF diamonds.",
+      "provenance": {
+        "source": "Public product page, swadiamonds.com",
+        "brand": "SWA Diamonds",
+        "sku": "SW29459",
+        "productUrl": "https://swadiamonds.com/products/seraphine-petal-diamond-necklace",
+        "retrievedOn": "2026-12-16",
+        "extractedByAI": false,
+        "reviewedBy": null
+      }
+    }
+  ]
+}

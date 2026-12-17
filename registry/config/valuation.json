@@ -1,0 +1,20 @@
+{
+  "currency": "INR",
+  "usdPerInrRate": 0.0117,
+  "defaultRate24kInrPerG": 8950,
+  "metalDeductionPctCertified": 2.5,
+  "metalDeductionPctUncertified": 6.0,
+  "exchangeMetalCreditPct": 100,
+  "cashRangeVariancePct": 3.0,
+  "stoneRecoveryPct": {
+    "naturalCertified": 80,
+    "labGrown": 30,
+    "uncertified": 40
+  },
+  "indicativeMakingChargePctRange": {
+    "min": 10,
+    "max": 18,
+    "default": 12
+  },
+  "note": "Placeholder policy percentages for the EMBA prototype; confirm final figures with the lab/association partner (BUILD_PLAN open question Q4)."
+}
