@@ -22,7 +22,7 @@ export function Slide6Architecture() {
         <svg
           viewBox="0 0 1120 235"
           role="img"
-          aria-label="Aurelia Verify System Architecture Diagram"
+          aria-label="Aurelia Jewel AI System Architecture Diagram"
           className="w-full h-auto max-h-[215px]"
         >
           <defs>

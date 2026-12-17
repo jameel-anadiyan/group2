@@ -1,6 +1,6 @@
 export const SLIDE6_ARCHITECTURE = {
   kicker: "CUSTOMIZATION & TECHNICAL ARCHITECTURE",
-  title: "How We Built Aurelia Verify",
+  title: "How We Built Aurelia Jewel AI",
   subtitle:
     "Server-isolated OpenAI intelligence layered over a deterministic jewellery registry, unit-tested valuation engine, and offline-safe presentation deck.",
   customizations: [

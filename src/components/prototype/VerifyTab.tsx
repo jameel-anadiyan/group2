@@ -323,7 +323,7 @@ export function VerifyTab({
                   {result.normalizedInput}
                 </span>{" "}
                 did not match any of the {result.auditTrail.registrySizeChecked}{" "}
-                records in Aurelia Verify. Per our Responsible AI policy, no
+                records in Aurelia Jewel AI. Per our Responsible AI policy, no
                 record is invented or inferred.
               </p>
             </div>

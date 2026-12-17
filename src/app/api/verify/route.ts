@@ -25,7 +25,7 @@ function buildDeterministicSummary(product: Product): string {
     ? " Note: this entry uses a demo report number placeholder until the original laboratory certificate PDF is uploaded."
     : "";
 
-  return `${product.name} (${product.id}) matched in the Aurelia Verify registry under ${product.labReport.lab} report ${product.labReport.reportNumber}. It is crafted in ${product.metal.karat ?? ""} ${product.metal.colour ?? ""} ${product.metal.type} (${product.weights.netMetalG ?? "—"} g net metal) set with ${stoneDesc}.${demoNotice}`;
+  return `${product.name} (${product.id}) matched in the Aurelia Jewel AI registry under ${product.labReport.lab} report ${product.labReport.reportNumber}. It is crafted in ${product.metal.karat ?? ""} ${product.metal.colour ?? ""} ${product.metal.type} (${product.weights.netMetalG ?? "—"} g net metal) set with ${stoneDesc}.${demoNotice}`;
 }
 
 export async function POST(req: NextRequest) {

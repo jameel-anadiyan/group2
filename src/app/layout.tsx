@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aurelia Verify — AI Jewellery Redesign, Lab-Report Verification & Valuation",
+  title: "Aurelia Jewel AI — AI Jewellery Redesign, Lab-Report Verification & Valuation",
   description:
     "Group 2 · EMBA 2026 — Interactive presentation and live enterprise jewellery AI prototype.",
 };

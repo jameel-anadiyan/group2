@@ -16,7 +16,7 @@ export const SLIDE3_TESTIMONY = {
     {
       timestamp: "00:18",
       quote:
-        "Before Aurelia Verify, customers hesitated to exchange heirloom diamond pieces because they could not picture the final design.",
+        "Before Aurelia Jewel AI, customers hesitated to exchange heirloom diamond pieces because they could not picture the final design.",
       tag: "Redesign Conversion",
     },
     {
@@ -33,5 +33,5 @@ export const SLIDE3_TESTIMONY = {
     },
   ],
   offlineTranscriptExcerpt:
-    "\"When a customer walks in with an old 18K diamond piece, our biggest hurdle is imagination and trust. With Aurelia Verify, we first check the laboratory report against the registry, show an itemized breakdown of why exchange credit beats cash buyback, and immediately generate three photorealistic redesign concepts using their own piece as the visual anchor—clearly labelled as AI concepts for our bench jeweller to confirm.\"",
+    "\"When a customer walks in with an old 18K diamond piece, our biggest hurdle is imagination and trust. With Aurelia Jewel AI, we first check the laboratory report against the registry, show an itemized breakdown of why exchange credit beats cash buyback, and immediately generate three photorealistic redesign concepts using their own piece as the visual anchor—clearly labelled as AI concepts for our bench jeweller to confirm.\"",
 } as const;

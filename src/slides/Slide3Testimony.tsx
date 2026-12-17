@@ -51,7 +51,7 @@ export function Slide3Testimony({ youtubeId, demoMode }: Slide3TestimonyProps) {
             {playing && embedUrl && !demoMode && !showTranscriptFallback ? (
               <iframe
                 src={embedUrl}
-                title="Aurelia Verify Implementation Testimony"
+                title="Aurelia Jewel AI Implementation Testimony"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="h-full w-full border-0"

@@ -70,6 +70,6 @@ export const SLIDE4_RESULTS = {
   measurementPlan: {
     title: "How we will measure it",
     summary:
-      "3-month controlled showroom pilot: 4-week pre-go-live baseline on consultation duration, cash-vs-redesign ratio, and post-visit customer price-clarity survey, compared against Weeks 5–12 with Aurelia Verify enabled.",
+      "3-month controlled showroom pilot: 4-week pre-go-live baseline on consultation duration, cash-vs-redesign ratio, and post-visit customer price-clarity survey, compared against Weeks 5–12 with Aurelia Jewel AI enabled.",
   },
 } as const;

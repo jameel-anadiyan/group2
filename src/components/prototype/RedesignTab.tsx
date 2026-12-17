@@ -524,7 +524,7 @@ export function RedesignTab({
           </h3>
           <p className="mt-2 max-w-lg text-xs md:text-sm text-[var(--muted)] leading-relaxed">
             Drop or select a photo of any ring, pendant, earrings, bangle, or
-            necklace. Aurelia Verify uses OpenAI vision &amp; image editing to
+            necklace. Aurelia Jewel AI uses OpenAI vision &amp; image editing to
             produce <strong className="text-[var(--gold)]">3 photorealistic redesigns</strong>{" "}
             preserving the original stones — or type a registry code in the bar
             above to load a certified piece.

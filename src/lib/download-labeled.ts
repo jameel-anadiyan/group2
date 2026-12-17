@@ -32,7 +32,7 @@ export async function downloadLabeledConceptImage(args: {
   ctx.drawImage(img, 0, 0, width, height);
 
   // Corner pill label: "AI-generated design concept"
-  const badgeText = "AI-generated design concept · Aurelia Verify";
+  const badgeText = "AI-generated design concept · Aurelia Jewel AI";
   const fontSize = Math.max(14, Math.round(width * 0.017));
   ctx.font = `600 ${fontSize}px Inter, system-ui, sans-serif`;
   const textWidth = ctx.measureText(badgeText).width;

@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
         {
           role: "system",
           content: [
-            "You are a master fine-jewellery bench designer at Aurelia Verify.",
+            "You are a master fine-jewellery bench designer at Aurelia Jewel AI.",
             "Return exactly 3 distinct, manufacturable redesign concepts with ids 'A', 'B', and 'C' strictly matching the JSON schema.",
             "NON-NEGOTIABLE RULES:",
             "- Preserve the piece's real gemstones (count, type, colour, approximate size) and metal unless <customer_notes> explicitly requests a change.",

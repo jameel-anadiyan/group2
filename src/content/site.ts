@@ -1,5 +1,5 @@
 export const SITE_META = {
-  brandName: "Aurelia Verify",
+  brandName: "Aurelia Jewel AI",
   groupLabel: "GROUP 2 · EMBA 2026",
   cohortLabel: "EMBA 2026 · ENTERPRISE JEWELLERY AI",
   subtitle:
