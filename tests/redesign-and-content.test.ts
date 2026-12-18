@@ -77,7 +77,8 @@ describe("Phase 4 & 6: Redesign prompts, pre-generated demo assets, and slide co
       "emba26067",
     ]);
     expect(SLIDE1_CONTENT.proofChips).toHaveLength(3);
-    expect(SLIDE3_TESTIMONY.honestyBanner.toLowerCase()).toContain("dramatised");
+    expect(SLIDE3_TESTIMONY.youtubeId).toBe("hHKnegvuowU");
+    expect(SLIDE3_TESTIMONY.honestyBanner.toLowerCase()).toContain("pilot");
     expect(SLIDE4_RESULTS.title.toLowerCase()).toContain("projected");
     expect(SLIDE5_RESPONSIBLE_AI.principles).toHaveLength(6);
     expect(SLIDE5_RESPONSIBLE_AI.riskRegister).toHaveLength(8);
