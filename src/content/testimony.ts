@@ -1,7 +1,7 @@
 export const SLIDE3_TESTIMONY = {
-  kicker: "CUSTOMER TESTIMONY",
-  title: "SWA Diamonds Customer Testimony",
+  kicker: "TESTIMONIAL VIDEO",
+  title: "SWA Diamonds Testimonial Video",
   youtubeId: "hHKnegvuowU",
   honestyLabelType: "pilot" as "pilot" | "dramatised",
-  honestyBanner: "SWA Diamonds Pilot Customer Testimony",
+  honestyBanner: "SWA Diamonds Pilot Testimonial Video",
 } as const;

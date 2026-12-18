@@ -27,9 +27,9 @@ export const SLIDES_META: SlideMeta[] = [
   {
     number: 3,
     id: "testimony",
-    kicker: "CUSTOMER TESTIMONY",
-    title: "SWA Diamonds Customer Testimony",
-    shortTitle: "Testimony",
+    kicker: "TESTIMONIAL VIDEO",
+    title: "SWA Diamonds Testimonial Video",
+    shortTitle: "Testimonial Video",
     duration: "60 s",
   },
   {
