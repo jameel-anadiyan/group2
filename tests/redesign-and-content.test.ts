@@ -80,6 +80,12 @@ describe("Phase 4 & 6: Redesign prompts, pre-generated demo assets, and slide co
     expect(SLIDE3_TESTIMONY.youtubeId).toBe("hHKnegvuowU");
     expect(SLIDE3_TESTIMONY.honestyBanner.toLowerCase()).toContain("pilot");
     expect(SLIDE4_RESULTS.title.toLowerCase()).toContain("projected");
+    expect(SLIDE4_RESULTS.kpis).toHaveLength(5);
+    expect(SLIDE4_RESULTS.targetSegment.profiles).toHaveLength(5);
+    expect(SLIDE4_RESULTS.pilotRamp).toHaveLength(7);
+    expect(
+      SLIDE4_RESULTS.pilotRamp.reduce((sum, r) => sum + r.extraOrders, 0)
+    ).toBe(106);
     expect(SLIDE5_RESPONSIBLE_AI.leftCard.rows).toHaveLength(4);
     expect(SLIDE5_RESPONSIBLE_AI.rightCard.metrics).toHaveLength(4);
     expect(SLIDE5_RESPONSIBLE_AI.rightCard.badge.toLowerCase()).toContain("projected");
