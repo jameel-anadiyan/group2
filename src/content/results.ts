@@ -26,8 +26,8 @@ export interface PilotMonthRow {
 }
 
 export const SLIDE4_RESULTS = {
-  kicker: "PROJECTED PILOT TARGETS",
-  title: "Projected impact for one showroom (pilot targets)",
+  kicker: "PROJECTED PILOT TARGETS · BENGALURU STORE",
+  title: "Projected impact for Bengaluru store (pilot targets)",
   badge: "Projected · Illustrative Model",
   kpis: [
     {
@@ -229,6 +229,6 @@ export const SLIDE4_RESULTS = {
   measurementPlan: {
     title: "How we will measure it",
     summary:
-      "6-month showroom pilot. A 4-week baseline before go-live, then monthly tracking of consultation time, cash-vs-redesign ratio and redesign revenue.",
+      "6-month Bengaluru store pilot. A 4-week baseline before go-live, then monthly tracking of consultation time, cash-vs-redesign ratio and redesign revenue.",
   },
 } as const;

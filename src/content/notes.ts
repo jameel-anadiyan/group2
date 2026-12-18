@@ -40,11 +40,11 @@ export const PRESENTER_NOTES: SlideNote[] = [
   {
     slideNumber: 4,
     pace: "45 seconds",
-    headline: "Projected one-showroom pilot economics",
+    headline: "Projected 6-month Bengaluru store pilot economics",
     bullets: [
-      "State clearly that all figures are projected pilot targets, not claimed historical results.",
-      "Highlight consultation time dropping from 30–45 min to ≤ 10 min (~6.9 h/day freed) and converting +1 in 5 cash buybacks into redesign orders (~₹7.2 lakh/month illustrative making-charge lift).",
-      "Toggle 'Assumptions' if a judge asks about the underlying math (15 consultations/day, 30% buyback share, 20 g 22K average order, 12% making charge).",
+      "State clearly that all figures are projected 6-month pilot targets for the Bengaluru store, not claimed historical results.",
+      "Highlight consultation time dropping from 37.5 min to 10 min by Month 6 (6.9 h/day freed) and converting 1 in 5 cash buybacks into ~106 extra redesign orders (~₹32.8 lakh extra making-charge revenue over 6 months).",
+      "Click 'View 5 profiles' to illustrate target segments and toggle 'Assumptions' for the 40%→100% staff adoption ramp.",
     ],
   },
   {
@@ -53,7 +53,7 @@ export const PRESENTER_NOTES: SlideNote[] = [
     headline: "Tie every guardrail directly to business trust and value",
     bullets: [
       "Left card — Responsible AI & Risk: stones locked & every image labelled 'AI concept'; deterministic registry verification only (unknown numbers show 'Not verified'); valuation math runs in unit-tested code while AI only explains; zero personal data stored server-side and consent first.",
-      "Right card — Projected one-showroom business value: 10 min consultation (down from 30–45 min), 1 in 5 cash buybacks converted to redesign orders, ₹7.2 L / month extra making-charge revenue, 85% price clarity. Always emphasize final price requires a valuer's physical check.",
+      "Right card — Projected Bengaluru store 6-month business value: 10 min consultation by Month 6 (down from 37.5 min), 1 in 5 cash buybacks switched to redesign, ~106 extra redesign orders over 6 months, ~₹32.8 L extra making-charge revenue over 6 months (₹7.2 L/mo by M6). Always emphasize final price requires a valuer's physical check.",
       "Regulatory references: IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 (notified 10 Feb 2026, in force 20 Feb 2026 — prominent labelling of synthetically generated content); DPDP Rules, 2025 (notified Nov 2025; consent manager registration from 13 Nov 2026; core notice and consent duties from 13 May 2027).",
     ],
   },

@@ -132,7 +132,7 @@ export function Slide4Results() {
         <div className="flex-1 min-h-[175px] rounded-2xl border border-[var(--gold)]/35 bg-[var(--card)] p-4 overflow-y-auto">
           <div className="flex items-center justify-between mb-3">
             <p className="label-kicker text-[10px]">
-              MODEL ASSUMPTIONS (ILLUSTRATIVE 6-MONTH SHOWROOM PILOT)
+              MODEL ASSUMPTIONS (ILLUSTRATIVE 6-MONTH BENGALURU STORE PILOT)
             </p>
             <button
               type="button"

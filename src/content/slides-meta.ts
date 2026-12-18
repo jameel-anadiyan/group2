@@ -35,7 +35,7 @@ export const SLIDES_META: SlideMeta[] = [
   {
     number: 4,
     id: "results",
-    kicker: "PROJECTED IMPACT · ONE SHOWROOM",
+    kicker: "PROJECTED IMPACT · BENGALURU STORE",
     title: "Expected Results",
     shortTitle: "Projected Impact",
     duration: "45 s",
