@@ -25,6 +25,9 @@ export function Slide1TeamProblem() {
         <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.35rem] leading-[1.04] tracking-tight text-[var(--text)]">
           {SLIDE1_CONTENT.title}
         </h1>
+        <p className="text-xs sm:text-sm font-medium tracking-wide text-[var(--gold)]">
+          {SLIDE1_CONTENT.representedLine}
+        </p>
         <p className="text-xs sm:text-sm md:text-base text-[var(--muted)]">
           {SLIDE1_CONTENT.subtitle}
         </p>

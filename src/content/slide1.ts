@@ -15,6 +15,7 @@ export interface ProofChip {
 export const SLIDE1_CONTENT = {
   kicker: "GROUP 2 · TEAM MEMBERS",
   title: "Aurelia Jewel AI",
+  representedLine: "Represented on Behalf of SWA Diamonds",
   subtitle:
     "AI-Powered Jewellery Redesign, Lab-Report Verification & Resale Valuation",
   footerLeft: "EMBA 2026 · Enterprise Jewellery AI Prototype",
