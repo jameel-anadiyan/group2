@@ -7,7 +7,7 @@ import { Slide2Prototype } from "@/slides/Slide2Prototype";
 import { Slide3Testimony } from "@/slides/Slide3Testimony";
 import { Slide4Results } from "@/slides/Slide4Results";
 import { Slide5ResponsibleAI } from "@/slides/Slide5ResponsibleAI";
-import { Slide6Architecture } from "@/slides/Slide6Architecture";
+import HowWeMadeItSlide from "@/slides/HowWeMadeItSlide";
 
 interface PresentationAppProps {
   initialDemoMode: boolean;
@@ -62,7 +62,7 @@ export function PresentationApp({
       },
       {
         number: 6,
-        render: () => <Slide6Architecture />,
+        render: () => <HowWeMadeItSlide />,
       },
     ],
     [defaultRate24kInr, youtubeId, modelDisclosure]

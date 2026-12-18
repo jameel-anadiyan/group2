@@ -50,10 +50,10 @@ export const SLIDES_META: SlideMeta[] = [
   },
   {
     number: 6,
-    id: "architecture",
-    kicker: "TECHNICAL CUSTOMIZATION",
+    id: "how-we-made-it",
+    kicker: "HOW WE MADE IT",
     title: "How We Built Aurelia Jewel AI",
-    shortTitle: "Architecture",
+    shortTitle: "How we made it",
     duration: "30 s",
   },
 ];
