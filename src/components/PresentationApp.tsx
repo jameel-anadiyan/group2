@@ -58,14 +58,14 @@ export function PresentationApp({
       },
       {
         number: 5,
-        render: () => <Slide5ResponsibleAI modelDisclosure={modelDisclosure} />,
+        render: () => <Slide5ResponsibleAI />,
       },
       {
         number: 6,
         render: () => <HowWeMadeItSlide />,
       },
     ],
-    [defaultRate24kInr, youtubeId, modelDisclosure]
+    [defaultRate24kInr, youtubeId]
   );
 
   return (
@@ -74,6 +74,7 @@ export function PresentationApp({
       initialDemoMode={initialDemoMode}
       requiresPasscode={requiresPasscode}
       initiallyUnlocked={initiallyUnlocked}
+      modelDisclosure={modelDisclosure}
     />
   );
 }

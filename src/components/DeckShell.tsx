@@ -33,6 +33,11 @@ interface DeckShellProps {
   initialDemoMode: boolean;
   requiresPasscode: boolean;
   initiallyUnlocked: boolean;
+  modelDisclosure?: {
+    brain: string;
+    image: string;
+    moderation: string;
+  };
 }
 
 function clampSlide(n: number, total: number): number {
@@ -56,6 +61,7 @@ export function DeckShell({
   initialDemoMode,
   requiresPasscode,
   initiallyUnlocked,
+  modelDisclosure,
 }: DeckShellProps) {
   const total = slides.length;
   const prefersReducedMotion = useReducedMotion();
@@ -454,6 +460,21 @@ export function DeckShell({
                     </li>
                   ))}
                 </ul>
+
+                {currentSlide === 5 && modelDisclosure && (
+                  <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                    <p className="label-kicker text-[9px]">
+                      MODELS DISCLOSED (OPENAI API)
+                    </p>
+                    <p className="font-code text-[11px] text-[var(--muted)] leading-relaxed">
+                      Brain: <span className="text-[var(--gold)]">{modelDisclosure.brain}</span>
+                      <br />
+                      Images: <span className="text-[var(--gold)]">{modelDisclosure.image}</span>
+                      <br />
+                      Moderation: <span className="text-[var(--gold)]">{modelDisclosure.moderation}</span>
+                    </p>
+                  </div>
+                )}
               </div>
             </motion.aside>
           )}

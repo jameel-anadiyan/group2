@@ -50,11 +50,11 @@ export const PRESENTER_NOTES: SlideNote[] = [
   {
     slideNumber: 5,
     pace: "45 seconds",
-    headline: "Tie every Responsible AI principle to what they just saw",
+    headline: "Tie every guardrail directly to business trust and value",
     bullets: [
-      "Point back to Slide 2: 'Not verified' is deterministic code; valuation numbers come from unit-tested TypeScript; every generated image carries an 'AI-generated design concept' label.",
-      "Reference India's IT Rules Amendment (Feb 2026) on synthetic content labelling and DPDP Rules 2025 consent & privacy-by-design (no PII stored server-side).",
-      "Highlight the 'What the AI does / What people do' boundary—valuer physical check & sign-off remain mandatory.",
+      "Left card — Responsible AI & Risk: stones locked & every image labelled 'AI concept'; deterministic registry verification only (unknown numbers show 'Not verified'); valuation math runs in unit-tested code while AI only explains; zero personal data stored server-side and consent first.",
+      "Right card — Projected one-showroom business value: 10 min consultation (down from 30–45 min), 1 in 5 cash buybacks converted to redesign orders, ₹7.2 L / month extra making-charge revenue, 85% price clarity. Always emphasize final price requires a valuer's physical check.",
+      "Regulatory references: IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 (notified 10 Feb 2026, in force 20 Feb 2026 — prominent labelling of synthetically generated content); DPDP Rules, 2025 (notified Nov 2025; consent manager registration from 13 Nov 2026; core notice and consent duties from 13 May 2027).",
     ],
   },
   {

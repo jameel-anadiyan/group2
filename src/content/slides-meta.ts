@@ -43,9 +43,9 @@ export const SLIDES_META: SlideMeta[] = [
   {
     number: 5,
     id: "responsible-ai",
-    kicker: "GOVERNANCE & TRUST",
-    title: "Responsible AI & Risk Management",
-    shortTitle: "Responsible AI",
+    kicker: "TRUST & VALUE",
+    title: "Responsible AI & Business Value",
+    shortTitle: "Trust & Value",
     duration: "45 s",
   },
   {
