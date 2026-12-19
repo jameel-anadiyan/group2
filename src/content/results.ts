@@ -77,7 +77,7 @@ export const SLIDE4_RESULTS = {
         age: "28–35",
         location: "Kochi, Kerala",
         intent: "Redesign",
-        example: "Mother's floral earrings → daily-wear pendant (P04)",
+        example: "Mother's floral earrings → daily-wear pendant (P01)",
       },
       {
         id: 2,
@@ -85,15 +85,15 @@ export const SLIDE4_RESULTS = {
         age: "45–55",
         location: "Thrissur, Kerala",
         intent: "Redesign",
-        example: "Heavy old bangle → lighter modular set (P08)",
+        example: "Heavy old bangle → lighter modular set (P02)",
       },
       {
         id: 3,
-        gender: "Male",
+        gender: "Female",
         age: "30–40",
         location: "Dubai, UAE (NRI)",
         intent: "New design",
-        example: "Anniversary pendant for his wife (P05)",
+        example: "Anniversary pendant (P03)",
       },
       {
         id: 4,
@@ -101,7 +101,7 @@ export const SLIDE4_RESULTS = {
         age: "24–30",
         location: "Bengaluru, Karnataka",
         intent: "New design",
-        example: "Custom engagement ring (P01)",
+        example: "Custom engagement ring (P04)",
       },
       {
         id: 5,
@@ -109,7 +109,7 @@ export const SLIDE4_RESULTS = {
         age: "35–45",
         location: "Coimbatore, Tamil Nadu",
         intent: "Redesign",
-        example: "Outdated necklace → contemporary petal design (P10)",
+        example: "Outdated necklace → contemporary petal design (P05)",
       },
     ] satisfies TargetProfile[],
     variableDefinitions: [
