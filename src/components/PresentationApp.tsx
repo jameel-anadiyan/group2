@@ -38,11 +38,12 @@ export function PresentationApp({
       },
       {
         number: 2,
-        render: ({ demoMode, openPasscodeModal }) => (
+        render: ({ demoMode, openPasscodeModal, backupTrigger }) => (
           <Slide2Prototype
             demoMode={demoMode}
             defaultRate24kInr={defaultRate24kInr}
             openPasscodeModal={openPasscodeModal}
+            backupTrigger={backupTrigger}
           />
         ),
       },

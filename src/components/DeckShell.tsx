@@ -25,6 +25,7 @@ export interface DeckSlideEntry {
     toggleDemoMode: () => void;
     passcodeUnlocked: boolean;
     openPasscodeModal: () => void;
+    backupTrigger: number;
   }) => React.ReactNode;
 }
 
@@ -80,6 +81,7 @@ export function DeckShell({
   const [passcodeInput, setPasscodeInput] = useState("");
   const [passcodeError, setPasscodeError] = useState<string | null>(null);
   const [passcodeBusy, setPasscodeBusy] = useState(false);
+  const [backupTrigger, setBackupTrigger] = useState(0);
 
   // Hydrate initial slide from URL hash (#1 .. #6)
   useEffect(() => {
@@ -229,23 +231,30 @@ export function DeckShell({
 
         {/* Top Chrome */}
         <header className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)]/90 px-4 md:px-6 lg:px-10 py-2.5 backdrop-blur-sm shrink-0">
-          <button
-            type="button"
-            onClick={() => goToSlide(1)}
-            className="flex items-center gap-3 text-left group focus:outline-none"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--gold-soft)] font-display text-base text-[var(--gold)]">
-              A
-            </span>
-            <div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => goToSlide(1)}
+              className="flex items-center gap-3 text-left group focus:outline-none"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--gold-soft)] font-display text-base text-[var(--gold)]">
+                A
+              </span>
               <span className="font-display text-lg tracking-wide text-[var(--text)] group-hover:text-[var(--gold)] transition-colors">
                 {SITE_META.brandName}
               </span>
-              <span className="hidden sm:inline-block ml-3 label-kicker text-[10px]">
-                {activeMeta.kicker}
-              </span>
-            </div>
-          </button>
+            </button>
+            <span
+              onClick={() => {
+                if (currentSlide === 2) {
+                  setBackupTrigger((n) => n + 1);
+                }
+              }}
+              className="hidden sm:inline-block label-kicker text-[10px] select-none"
+            >
+              {activeMeta.kicker}
+            </span>
+          </div>
 
           <div className="flex items-center gap-2">
             {/* Demo / Live Mode Toggle */}
@@ -346,6 +355,7 @@ export function DeckShell({
                 toggleDemoMode,
                 passcodeUnlocked,
                 openPasscodeModal: () => setPasscodeModalOpen(true),
+                backupTrigger,
               })}
             </motion.div>
           </AnimatePresence>

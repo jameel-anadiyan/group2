@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Sparkles,
   ShieldCheck,
@@ -17,6 +17,10 @@ import {
 } from "@/components/prototype/RedesignTab";
 import { VerifyTab } from "@/components/prototype/VerifyTab";
 import { ValueTab } from "@/components/prototype/ValueTab";
+import {
+  BACKUP_REDESIGN_CONCEPTS,
+  BACKUP_UPLOADED_PHOTO,
+} from "@/lib/backup-redesign";
 
 type PrototypeTab = "redesign" | "verify" | "value";
 
@@ -34,12 +38,14 @@ interface Slide2PrototypeProps {
   demoMode: boolean;
   defaultRate24kInr: number;
   openPasscodeModal: () => void;
+  backupTrigger?: number;
 }
 
 export function Slide2Prototype({
   demoMode,
   defaultRate24kInr,
   openPasscodeModal,
+  backupTrigger = 0,
 }: Slide2PrototypeProps) {
   // ZERO demo data shown initially — populated ONLY when user types a code or uploads an image
   const [loadedProduct, setLoadedProduct] = useState<Product | null>(null);
@@ -77,6 +83,80 @@ export function Slide2Prototype({
   const [selectedConceptId, setSelectedConceptId] = useState<
     Concept["id"] | null
   >("B");
+
+  const backupTimersRef = useRef<number[]>([]);
+  const lastBackupTriggerRef = useRef<number>(backupTrigger);
+
+  useEffect(() => {
+    return () => {
+      for (const id of backupTimersRef.current) {
+        window.clearTimeout(id);
+      }
+      backupTimersRef.current = [];
+    };
+  }, []);
+
+  useEffect(() => {
+    if (backupTrigger === 0 || backupTrigger === lastBackupTriggerRef.current) {
+      return;
+    }
+    lastBackupTriggerRef.current = backupTrigger;
+
+    for (const id of backupTimersRef.current) {
+      window.clearTimeout(id);
+    }
+    backupTimersRef.current = [];
+
+    const runBackupReplay = () => {
+      setActiveTab("redesign");
+      setLoadedProduct(null);
+      setCodeInput("");
+      setLookupError(null);
+      setDirectionId("modern-minimalist");
+      setUploadedPhoto(BACKUP_UPLOADED_PHOTO);
+      setRedesignError(null);
+      setConcepts([]);
+      setGenerating(true);
+      setBriefLoading(true);
+
+      const tBrief = window.setTimeout(() => {
+        setBriefLoading(false);
+        setConcepts(
+          BACKUP_REDESIGN_CONCEPTS.map((item) => ({
+            concept: item.concept,
+            imageBase64: null,
+            loading: true,
+          }))
+        );
+
+        BACKUP_REDESIGN_CONCEPTS.forEach((item, idx) => {
+          const tImg = window.setTimeout(() => {
+            setConcepts((prev) =>
+              prev.map((c) =>
+                c.concept.id === item.concept.id
+                  ? {
+                      ...c,
+                      loading: false,
+                      imageBase64: item.imageUrl,
+                      source: "backup",
+                    }
+                  : c
+              )
+            );
+            if (idx === BACKUP_REDESIGN_CONCEPTS.length - 1) {
+              setGenerating(false);
+            }
+          }, 1200 + idx * 750);
+          backupTimersRef.current.push(tImg);
+        });
+      }, 1800);
+
+      backupTimersRef.current.push(tBrief);
+    };
+
+    const tStart = window.setTimeout(runBackupReplay, 0);
+    backupTimersRef.current.push(tStart);
+  }, [backupTrigger]);
 
   async function handleCodeLookup(e: React.FormEvent) {
     e.preventDefault();
